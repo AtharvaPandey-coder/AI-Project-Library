@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://atharvapandey-coder.github.io/AI-Project-Gallery/">🌐 View the Website Version</a> &nbsp;|&nbsp;
+  <a href="https://atharvapandey-coder.github.io/AI-Project-Library/">🌐 View the Website Version</a> &nbsp;|&nbsp;
   <a href="https://github.com/AtharvaPandey-coder">👤 My GitHub Profile</a>
 </p>
 
