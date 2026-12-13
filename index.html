@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Project Gallery by Atharva Pandey: Machine Learning, Deep Learning, NLP, Generative AI and Agentic AI projects." />
+  <title>AI Project Gallery | Atharva Pandey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- 1. THEME COLORS (change the look here) ---------- */
+    :root[data-theme="dark"]  { --bg:#070a13; --card:rgba(255,255,255,.045); --border:rgba(255,255,255,.10); --text:#eaf0ff; --muted:#93a0bd; --nav:rgba(7,10,19,.65); --shadow:rgba(0,0,0,.45); }
+    :root[data-theme="light"] { --bg:#f5f7ff; --card:rgba(255,255,255,.75); --border:rgba(20,30,80,.12); --text:#10162f; --muted:#5a6684; --nav:rgba(245,247,255,.75); --shadow:rgba(60,70,140,.18); }
+    :root { --accent:#8b5cf6; --accent2:#06b6d4; --accent3:#f472b6; }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; transition:background .3s, color .3s; }
+    h1,h2,h3 { font-family:'Space Grotesk','Inter',sans-serif; }
+
+    /* ---------- 2. BACKGROUND + SCROLL BAR ---------- */
+    .aurora { position:fixed; inset:0; z-index:-1; overflow:hidden; }
+    .aurora span { position:absolute; width:46vmax; height:46vmax; border-radius:50%; filter:blur(90px); opacity:.35; animation:float 18s ease-in-out infinite alternate; }
+    .aurora span:nth-child(1) { background:var(--accent);  top:-15%; left:-10%; }
+    .aurora span:nth-child(2) { background:var(--accent2); bottom:-20%; right:-10%; animation-delay:-6s; }
+    .aurora span:nth-child(3) { background:var(--accent3); top:35%; left:40%; width:30vmax; height:30vmax; opacity:.18; animation-delay:-12s; }
+    @keyframes float { to { transform:translate(8vmax,6vmax) scale(1.15); } }
+    #progress { position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); z-index:100; }
+
+    /* ---------- 3. NAVBAR ---------- */
+    .nav { position:sticky; top:0; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:14px 6vw; background:var(--nav); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+    .logo { font-family:'Space Grotesk'; font-weight:700; font-size:1.15rem; }
+    .logo b { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .nav-right { display:flex; gap:12px; align-items:center; }
+    .nav a.link { color:var(--muted); text-decoration:none; font-size:.9rem; transition:.2s; }
+    .nav a.link:hover { color:var(--text); }
+    #themeBtn { background:var(--card); border:1px solid var(--border); color:var(--text); width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1rem; transition:.2s; }
+    #themeBtn:hover { transform:rotate(25deg) scale(1.1); }
+
+    /* ---------- 4. HERO ---------- */
+    .hero { text-align:center; padding:90px 6vw 40px; }
+    .badge { display:inline-block; padding:6px 16px; border:1px solid var(--border); background:var(--card); border-radius:30px; font-size:.82rem; color:var(--muted); margin-bottom:22px; }
+    .badge i { display:inline-block; width:8px; height:8px; background:#22c55e; border-radius:50%; margin-right:8px; animation:pulse 1.6s infinite; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.6);} 100%{box-shadow:0 0 0 10px rgba(34,197,94,0);} }
+    .hero h1 { font-size:clamp(2.4rem,7vw,4.6rem); line-height:1.1; }
+    .grad { background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 6s linear infinite; }
+    @keyframes shine { to { background-position:300% 0; } }
+    .typing { margin-top:18px; font-size:clamp(1.05rem,2.6vw,1.5rem); color:var(--muted); min-height:2.2rem; }
+    #typed::after { content:"|"; margin-left:3px; color:var(--accent2); animation:blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .cta { margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .btn { padding:12px 26px; border-radius:12px; text-decoration:none; font-weight:600; font-size:.95rem; transition:.25s; }
+    .btn.primary { color:#fff; background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 8px 24px rgba(139,92,246,.35); }
+    .btn.ghost { color:var(--text); border:1px solid var(--border); background:var(--card); }
+    .btn:hover { transform:translateY(-3px); }
+
+    .stats { margin:50px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:16px; max-width:760px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 10px; backdrop-filter:blur(8px); }
+    .stat b { display:block; font-family:'Space Grotesk'; font-size:2rem; background:linear-gradient(90deg,var(--accent2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .stat span { font-size:.82rem; color:var(--muted); }
+
+    /* ---------- 5. SEARCH + FILTERS ---------- */
+    .tools { max-width:1200px; margin:60px auto 10px; padding:0 6vw; text-align:center; }
+    .tools h2 { font-size:1.9rem; margin-bottom:6px; }
+    .tools p { color:var(--muted); font-size:.95rem; margin-bottom:22px; }
+    #search { width:min(480px,100%); padding:13px 20px; border-radius:30px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.95rem; outline:none; transition:.25s; backdrop-filter:blur(8px); }
+    #search:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(139,92,246,.2); }
+    .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:20px; }
+    .chip { background:var(--card); color:var(--text); border:1px solid var(--border); padding:8px 16px; border-radius:30px; cursor:pointer; font-size:.85rem; font-family:inherit; transition:.2s; }
+    .chip:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .chip.active { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; border-color:transparent; }
+    #resultInfo { margin-top:16px; font-size:.85rem; color:var(--muted); }
+
+    /* ---------- 6. PROJECT CARDS ---------- */
+    .grid { max-width:1200px; margin:20px auto 80px; padding:0 6vw; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+    .card { --rx:0deg; --ry:0deg; position:relative; overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:12px; backdrop-filter:blur(10px);
+            transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .15s ease-out, box-shadow .3s, border-color .3s, opacity .6s, translate .6s; opacity:0; translate:0 35px; }
+    .card.show { opacity:1; translate:0 0; }
+    .card::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--c); }
+    .card:hover { border-color:var(--c); box-shadow:0 18px 45px var(--shadow); }
+    .card-top { display:flex; justify-content:space-between; align-items:center; }
+    .icon { width:46px; height:46px; display:grid; place-items:center; font-size:1.4rem; border-radius:12px; background:color-mix(in srgb, var(--c) 18%, transparent); }
+    .num { font-family:'Space Grotesk'; color:var(--muted); font-size:.85rem; }
+    .card h3 { font-size:1.12rem; line-height:1.3; }
+    .desc { color:var(--muted); font-size:.88rem; flex:1; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .tag { font-size:.72rem; padding:3px 10px; border-radius:20px; border:1px solid var(--border); color:var(--muted); }
+    .domain { font-size:.72rem; font-weight:600; color:var(--c); }
+    .e2e { font-size:.72rem; color:#22c55e; font-weight:600; }
+    .card a { margin-top:4px; text-align:center; text-decoration:none; color:var(--text); border:1px solid var(--border); padding:10px; border-radius:10px; font-weight:600; font-size:.9rem; transition:.25s; }
+    .card:hover a { background:var(--c); color:#fff; border-color:transparent; }
+    .empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:50px 0; }
+
+    footer { text-align:center; padding:34px 20px; color:var(--muted); border-top:1px solid var(--border); font-size:.9rem; }
+    footer a { color:var(--accent2); text-decoration:none; }
+
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .card { opacity:1; translate:0 0; } }
+  </style>
+</head>
+<body>
+
+  <div id="progress"></div>
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <nav class="nav">
+    <div class="logo">AI<b>Gallery</b></div>
+    <div class="nav-right">
+      <a class="link" href="#projects">Projects</a>
+      <a class="link" href="https://github.com/AtharvaPandey-coder" target="_blank">GitHub</a>
+      <button id="themeBtn" title="Switch theme">🌙</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge"><i></i>Open to Data Science / ML internships</div>
+    <h1>Hi, I'm <span class="grad">Atharva Pandey</span><br />I build AI projects.</h1>
+    <p class="typing"><span id="typed"></span></p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">Explore Projects ↓</a>
+      <a class="btn ghost" href="https://github.com/AtharvaPandey-coder" target="_blank">View GitHub</a>
+      <a class="btn ghost" id="linkedinBtn" target="_blank" style="display:none">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count id="cProjects">0</b><span>Projects</span></div>
+      <div class="stat"><b data-count id="cDomains">0</b><span>Domains</span></div>
+      <div class="stat"><b data-count id="cApps">0</b><span>End-to-End Apps</span></div>
+      <div class="stat"><b data-count id="cAgents">0</b><span>AI Agent Projects</span></div>
+    </div>
+  </header>
+
+  <section class="tools" id="projects">
+    <h2>Project <span class="grad">Library</span></h2>
+    <p>Search by name or filter by domain. Click any card to open the code.</p>
+    <input id="search" type="text" placeholder="🔍  Search projects (e.g. fraud, RAG, LSTM)..." />
+    <div class="filters" id="filters"></div>
+    <div id="resultInfo"></div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    Built with ❤️ by <a href="https://github.com/AtharvaPandey-coder" target="_blank">Atharva Pandey</a> ·
+    <a href="https://github.com/AtharvaPandey-coder/AI-Project-Gallery" target="_blank">View source</a>
+  </footer>
+
+  <script>
+    /* ---------- 1. YOUR SETTINGS ---------- */
+    const USER = "AtharvaPandey-coder";
+    const LINKEDIN = "";   // paste your LinkedIn profile URL here; the button stays hidden if empty
+
+    /* To add a project, add ONE line here. "desc" and "tech" are optional. */
+    const projects = [
+      { name:"Spotify Music Recommendation System", repo:"Spotify-project", domain:"Recommendation System", desc:"Recommends songs using audio-feature similarity, mood detection and lyrics search.", tech:["Cosine Similarity","VADER","TF-IDF"] },
+      { name:"Movie Recommendation System", repo:"Movie-recommendation-system", domain:"Recommendation System", desc:"Content-based movie recommender built on text similarity.", tech:["TF-IDF","Cosine Similarity"] },
+      { name:"Mental Health Text Analyzer", repo:"Mental-Health-Analyzer", domain:"NLP", desc:"Classifies mental-health related text and explains the predictions.", tech:["BiLSTM","CNN","SHAP"] },
+      { name:"Fake News Detector", repo:"Fake-news-Detection", domain:"NLP", desc:"Detects fake news with 97% test accuracy and explains key words.", tech:["Logistic Regression","TF-IDF","SHAP"] },
+      { name:"Spam-Ham Classifier", repo:"SPAM-HAM-PROJECT", domain:"NLP", desc:"Classifies messages as spam or not spam." },
+      { name:"Next Word Prediction", repo:"Next-word-Prediction", domain:"NLP", desc:"Predicts the next word in a sentence." },
+      { name:"UPI Fraud Detection", repo:"Upi-fraud-detection", domain:"Classification", desc:"Flags fraudulent UPI transactions and shows what drove each decision.", tech:["XGBoost","SHAP","Pipeline"] },
+      { name:"IPL Win Predictor", repo:"IPL-win-predictor", domain:"Classification", desc:"Predicts the winning chances of an IPL team during a match." },
+      { name:"Laptop Price Predictor", repo:"laptop-Price-Predictor", domain:"Regression", e2e:true, desc:"Predicts laptop prices from specifications, with a live web app.", tech:["Voting Regressor","SHAP","Streamlit"] },
+      { name:"Car Price Prediction", repo:"Car-price-prediction", domain:"Regression", desc:"Estimates used-car prices from car features." },
+      { name:"House Price Prediction", repo:"House-price-prediction", domain:"Regression", desc:"Predicts house prices from property features." },
+      { name:"Delivery Time Prediction", repo:"Delievery-time-prediction", domain:"Regression", desc:"Estimates food delivery time using a real Kaggle dataset." },
+      { name:"Power Consumption Forecasting", repo:"Power-Consumption", domain:"Time Series", desc:"Forecasts electricity consumption using deep learning.", tech:["LSTM","Time Series"] },
+      { name:"Air Quality Index Forecasting", repo:"Air-Quality-Index", domain:"Time Series", desc:"Forecasts air quality (AQI) values over time.", tech:["LSTM","Time Series"] },
+      { name:"Loan Approval ANN with Fairness Audit", repo:"loan-approval-fairness-audit", domain:"Deep Learning", e2e:true, desc:"Neural network for loan approval, audited for bias across groups.", tech:["PyTorch","fairlearn","Streamlit"] },
+      { name:"Next Word Predictor (LSTM)", repo:"next-word-predictor-lstm-pytorch", domain:"Deep Learning", desc:"LSTM language model that predicts the next word.", tech:["PyTorch","LSTM"] },
+      { name:"RNN Question Answering", repo:"rnn-question-answering-pytorch", domain:"Deep Learning", desc:"Answers questions using a recurrent neural network.", tech:["PyTorch","RNN"] },
+      { name:"Fashion-MNIST Classifier", repo:"Fashion-MNIST-VGG16", domain:"Computer Vision", desc:"Classifies clothing images using transfer learning.", tech:["VGG16","CNN"] },
+      { name:"Personal Portfolio Chatbot", repo:"-Personal-Portfolio-Chatbot-RAG-", domain:"Generative AI", desc:"RAG chatbot on my portfolio that answers questions about me.", tech:["RAG","LLM"] },
+      { name:"LangGraph Streamlit Chatbot", repo:"langgraph-streamlit-chatbot", domain:"Generative AI", e2e:true, desc:"Chatbot with memory, multiple threads, streaming and tracing.", tech:["LangGraph","Gemini","SQLite","Streamlit"] },
+      { name:"AI Study Tool", repo:"AI-Study-Tool", domain:"Generative AI", desc:"AI assistant that helps with studying." },
+      { name:"AI Utility Assistant", repo:"AI-Utility-Assistant", domain:"Generative AI", desc:"General-purpose AI assistant for everyday tasks." },
+      { name:"AI Contract / Policy Comparator", repo:"AI-Contract-Policy-Comparator", domain:"Agentic AI", e2e:true, desc:"Agent that compares two contract versions and flags risky changes.", tech:["LangChain","Groq","FAISS","Streamlit"] },
+      { name:"Multi-Agent Research System", repo:"Multi-Agent-Reasearch-System", domain:"Agentic AI", desc:"Multiple AI agents working together to research a topic." },
+      { name:"Interview Preparation Agent", repo:"Interview-Preparation-Agent", domain:"Agentic AI", desc:"Agent that helps prepare for job interviews." },
+      { name:"Fintech Support Ticket Triage Agent", repo:"Fintech-Support-Ticket-Triage-Agent", domain:"Agentic AI", desc:"Triages fintech support tickets and escalates the critical ones." },
+      { name:"Pizza Sales SQL Analysis", repo:"Pizza-sales-SQL", domain:"Data Analytics (SQL)", desc:"Business questions answered with SQL queries.", tech:["SQL"] },
+      { name:"IPL 2022 SQL Analysis", repo:"ipl-2022-sql-analysis", domain:"Data Analytics (SQL)", desc:"Player and team performance analysis with SQL.", tech:["SQL"] },
+      { name:"Bookstore Sales Analysis", repo:"bookstore-sales-analysis", domain:"Data Analytics", desc:"Sales analysis of a bookstore dataset." }
+    ];
+
+    /* Each domain gets its own icon and color */
+    const meta = {
+      "Recommendation System":{icon:"🎧",color:"#f472b6"}, "NLP":{icon:"💬",color:"#06b6d4"},
+      "Classification":{icon:"🛡️",color:"#f59e0b"},        "Regression":{icon:"📈",color:"#22c55e"},
+      "Time Series":{icon:"⏳",color:"#3b82f6"},            "Deep Learning":{icon:"🧠",color:"#8b5cf6"},
+      "Computer Vision":{icon:"👁️",color:"#ef4444"},       "Generative AI":{icon:"✨",color:"#a855f7"},
+      "Agentic AI":{icon:"🤖",color:"#14b8a6"},             "Data Analytics (SQL)":{icon:"🗄️",color:"#f97316"},
+      "Data Analytics":{icon:"📊",color:"#eab308"}
+    };
+
+    /* ---------- 2. PAGE ELEMENTS ---------- */
+    const grid = document.getElementById("grid");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("search");
+    const info = document.getElementById("resultInfo");
+    let activeDomain = "All";
+
+    /* ---------- 3. DRAW THE CARDS ---------- */
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      let html = "", shown = 0;
+
+      projects.forEach((p, i) => {
+        const text = (p.name + " " + p.domain + " " + (p.desc || "") + " " + (p.tech || []).join(" ")).toLowerCase();
+        if ((activeDomain !== "All" && p.domain !== activeDomain) || !text.includes(q)) return;
+        shown++;
+        const m = meta[p.domain] || { icon:"💡", color:"#8b5cf6" };
+        html += `
+          <div class="card" style="--c:${m.color}">
+            <div class="card-top">
+              <div class="icon">${m.icon}</div>
+              <span class="num">#${String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <div><span class="domain">${p.domain}</span> ${p.e2e ? '<span class="e2e"> · ✔ End-to-End App</span>' : ""}</div>
+            <p class="desc">${p.desc || "Explore the code, dataset and results on GitHub."}</p>
+            <div class="tags">${(p.tech || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <a href="https://github.com/${USER}/${p.repo}" target="_blank" rel="noopener">View Repository →</a>
+          </div>`;
+      });
+
+      grid.innerHTML = html || '<div class="empty">😕 No projects match your search.</div>';
+      info.textContent = `Showing ${shown} of ${projects.length} projects`;
+      document.querySelectorAll(".card").forEach(c => revealObserver.observe(c));
+    }
+
+    /* Fade each card in when it scrolls into view */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+
+    /* ---------- 4. FILTER BUTTONS + SEARCH ---------- */
+    const domains = ["All", ...new Set(projects.map(p => p.domain))];
+    domains.forEach(d => {
+      const count = d === "All" ? projects.length : projects.filter(p => p.domain === d).length;
+      const b = document.createElement("button");
+      b.className = "chip" + (d === "All" ? " active" : "");
+      b.textContent = `${d} (${count})`;
+      b.onclick = () => {
+        document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeDomain = d;
+        render();
+      };
+      filters.appendChild(b);
+    });
+    search.addEventListener("input", render);
+
+    /* ---------- 5. 3D TILT EFFECT ON CARDS (desktop only) ---------- */
+    const canTilt = window.matchMedia("(hover:hover)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (canTilt) {
+      grid.addEventListener("mousemove", e => {
+        const c = e.target.closest(".card"); if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 9 + "deg");
+        c.style.setProperty("--rx", -((e.clientY - r.top) / r.height - 0.5) * 9 + "deg");
+      });
+      grid.addEventListener("mouseout", e => {
+        const c = e.target.closest(".card");
+        if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); }
+      });
+    }
+
+    /* ---------- 6. TYPING EFFECT IN THE HERO ---------- */
+    const roles = ["Machine Learning & Deep Learning", "NLP & Text Analytics", "Generative AI & RAG", "Agentic AI Workflows", "SQL & Data Analytics"];
+    let ri = 0, ci = 0, deleting = false;
+    function type() {
+      const word = roles[ri];
+      ci += deleting ? -1 : 1;
+      document.getElementById("typed").textContent = word.slice(0, ci);
+      let delay = deleting ? 40 : 80;
+      if (!deleting && ci === word.length) { deleting = true; delay = 1400; }
+      else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 400; }
+      setTimeout(type, delay);
+    }
+    type();
+
+    /* ---------- 7. ANIMATED NUMBERS ---------- */
+    function countUp(id, target) {
+      const el = document.getElementById(id); let n = 0;
+      const step = Math.max(1, Math.ceil(target / 40));
+      const t = setInterval(() => { n = Math.min(target, n + step); el.textContent = n; if (n === target) clearInterval(t); }, 35);
+    }
+    countUp("cProjects", projects.length);
+    countUp("cDomains", domains.length - 1);
+    countUp("cApps", projects.filter(p => p.e2e).length);
+    countUp("cAgents", projects.filter(p => p.domain === "Agentic AI").length);
+
+    /* ---------- 8. SCROLL PROGRESS BAR ---------- */
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      document.getElementById("progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+    });
+
+    /* ---------- 9. DARK / LIGHT THEME BUTTON ---------- */
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.onclick = () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      themeBtn.textContent = next === "dark" ? "🌙" : "☀️";
+    };
+
+    /* ---------- 10. LINKEDIN BUTTON (only shows if you added a link) ---------- */
+    if (LINKEDIN) { const l = document.getElementById("linkedinBtn"); l.href = LINKEDIN; l.style.display = "inline-block"; }
+
+    render();
+  </script>
+</body>
+</html>
