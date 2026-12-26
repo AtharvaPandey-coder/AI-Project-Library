@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Projects-29-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Projects-31-blueviolet?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Domain-ML%20%7C%20DL%20%7C%20GenAI-success?style=for-the-badge" />
 </p>
@@ -50,6 +50,8 @@
 | 27 | Pizza Sales SQL Analysis | Data Analytics (SQL) | [![Repo](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/AtharvaPandey-coder/Pizza-sales-SQL) | |
 | 28 | IPL 2022 SQL Analysis | Data Analytics (SQL) | [![Repo](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/AtharvaPandey-coder/ipl-2022-sql-analysis) | |
 | 29 | Bookstore Sales Analysis | Data Analytics | [![Repo](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/AtharvaPandey-coder/bookstore-sales-analysis) | |
+| 30 | Resume Tailor with Approval Board | Agentic AI | [![Repo](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/AtharvaPandey-coder/Resume-tailor-hitl) | ✔ |
+| 31 | Self-Healing Data Pipeline Agent | Agentic AI | [![Repo](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/AtharvaPandey-coder/Data-Cleaning-Agent) | ✔ |
 
 ---
 
