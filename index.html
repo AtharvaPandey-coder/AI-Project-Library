@@ -152,6 +152,8 @@
 
     /* To add a project, add ONE line here. "desc" and "tech" are optional. */
     const projects = [
+      { name:"Resume Tailor with Approval Board", repo:"Resume-tailor-hitl", domain:"Agentic AI", e2e:true, desc:"Rewrites a resume for a job description, and you approve or reject every change before it is applied.", tech:["LangGraph","Human-in-the-Loop","Gemini","Streamlit"] },
+      { name:"Self-Healing Data Pipeline Agent", repo:"Data-Cleaning-Agent", domain:"Agentic AI", e2e:true, desc:"Agent that cleans messy Kaggle CSVs, validates the result with an LLM judge and retries on errors.", tech:["LangGraph","Gemini","Pydantic","Streamlit"] },
       { name:"Spotify Music Recommendation System", repo:"Spotify-project", domain:"Recommendation System", desc:"Recommends songs using audio-feature similarity, mood detection and lyrics search.", tech:["Cosine Similarity","VADER","TF-IDF"] },
       { name:"Movie Recommendation System", repo:"Movie-recommendation-system", domain:"Recommendation System", desc:"Content-based movie recommender built on text similarity.", tech:["TF-IDF","Cosine Similarity"] },
       { name:"Mental Health Text Analyzer", repo:"Mental-Health-Analyzer", domain:"NLP", desc:"Classifies mental-health related text and explains the predictions.", tech:["BiLSTM","CNN","SHAP"] },
